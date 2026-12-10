@@ -19,10 +19,11 @@ export function Stats({ days }: { days: DayStat[] }) {
     <div>
       <p className={styles.totals}>
         <span>
-          <strong data-testid="views-total">{totals.views}</strong> views
+          <strong data-testid="views-total">{totals.views}</strong>{' '}
+          {totals.views === 1 ? 'view' : 'views'}
         </span>
         <span>
-          <strong>{totals.clicks}</strong> WhatsApp taps
+          <strong>{totals.clicks}</strong> WhatsApp {totals.clicks === 1 ? 'tap' : 'taps'}
         </span>
       </p>
       <table className={styles.table}>

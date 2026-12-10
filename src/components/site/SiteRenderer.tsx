@@ -63,9 +63,11 @@ export function SiteRenderer({ brand, now, expiresAt = null, preview = false }: 
         <Link href="/new" className={styles.bannerLink}>
           Brandkit
         </Link>
-        {expiresAt
-          ? ` · removed in ${daysLeft(expiresAt, now)} day${daysLeft(expiresAt, now) === 1 ? '' : 's'}`
-          : ' · fictional showcase brand'}
+        {preview
+          ? ' · preview'
+          : expiresAt
+            ? ` · removed in ${daysLeft(expiresAt, now)} day${daysLeft(expiresAt, now) === 1 ? '' : 's'}`
+            : ' · fictional showcase brand'}
       </p>
 
       <header className={styles.hero}>

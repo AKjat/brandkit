@@ -6,6 +6,12 @@ describe('on-device AI output cleaning', () => {
     expect(cleanModelText('<p>Hello</p>', 80)).toBe('pHello/p');
   });
 
+  it('removes bracketed placeholders the model leaves behind', () => {
+    expect(cleanModelText('Visit our menu at [address] and say hi [name].', 200)).toBe(
+      'Visit our menu and say hi.',
+    );
+  });
+
   it('cuts long text at a sentence or word boundary', () => {
     const t = cleanModelText('One sentence here. Another sentence that goes on and on.', 30);
     expect(t).toBe('One sentence here.');

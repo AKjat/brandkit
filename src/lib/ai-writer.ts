@@ -26,6 +26,9 @@ export function cleanModelText(text: string, max: number): string {
     .replace(/^["'“”‘’]+|["'“”‘’]+$/g, '')
     .replace(/^(tagline|about( us)?|description)\s*:\s*/i, '')
     .replace(/[#*_`]/g, '')
+    // Small models leave template placeholders such as "[address]": drop them.
+    .replace(/\s*(?:at|in|on|near)?\s*\[[^\]]*\]/gi, '')
+    .replace(/\s+([.,!?])/g, '$1')
     .trim();
   if (t.length > max) {
     const cut = t.slice(0, max);
