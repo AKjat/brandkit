@@ -1,0 +1,53 @@
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 1rem 1.25rem;
+}
+
+.logo {
+  color: var(--accent);
+  font-size: 1.2rem;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.main {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 0 1.25rem 3rem;
+}
+
+.title {
+  margin: 0.5rem 0 1.25rem;
+  color: var(--accent);
+  font-size: 1.9rem;
+}
+
+.section {
+  margin-top: 2.5rem;
+  padding: 1.5rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+
+  h2 {
+    margin-top: 0;
+  }
+}
+
+.grid2 {
+  display: grid;
+  gap: 2rem;
+
+  @media (min-width: 1000px) {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.message {
+  max-width: 640px;
+}
