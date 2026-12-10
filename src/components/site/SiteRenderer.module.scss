@@ -1,0 +1,278 @@
+.site {
+  container-type: inline-size;
+  position: relative;
+  min-height: 100%;
+  background: var(--bk-bg);
+  color: var(--bk-text);
+  font-family: var(--bk-font);
+  line-height: 1.55;
+
+  a {
+    color: var(--bk-primary);
+    text-underline-offset: 3px;
+  }
+
+  a:focus-visible {
+    outline: 3px solid var(--bk-primary);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.banner {
+  margin: 0;
+  padding: 0.45rem 1rem;
+  background: #1a1f2b;
+  color: #ffffff;
+  font:
+    500 0.8rem/1.4 system-ui,
+    sans-serif;
+  text-align: center;
+
+  .bannerLink {
+    color: #ffffff;
+    font-weight: 700;
+  }
+}
+
+.inner {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+.hero {
+  background: var(--bk-primary);
+  color: var(--bk-on-primary);
+  padding: 3.5rem 0 3rem;
+
+  @container (min-width: 720px) {
+    padding: 5rem 0 4.5rem;
+  }
+}
+
+.name {
+  margin: 0;
+  font-size: clamp(2rem, 7cqi, 3.5rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.tagline {
+  margin: 0.75rem 0 0;
+  max-width: 36ch;
+  font-size: 1.15rem;
+}
+
+.heroActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+.site .heroButton,
+.site .heroGhost {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 1.2rem;
+  border-radius: var(--bk-radius);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.site .heroButton {
+  background: var(--bk-on-primary);
+  color: var(--bk-primary);
+}
+
+.site .heroGhost {
+  border: 2px solid var(--bk-on-primary);
+  color: var(--bk-on-primary);
+}
+
+.site .heroButton:focus-visible,
+.site .heroGhost:focus-visible {
+  outline-color: var(--bk-on-primary);
+}
+
+.section {
+  padding: 2.5rem 0 0.5rem;
+}
+
+.heading {
+  margin: 0 0 1rem;
+  color: var(--bk-primary);
+  font-size: 1.5rem;
+}
+
+.about {
+  margin: 0;
+  max-width: 65ch;
+  font-size: 1.05rem;
+  white-space: pre-line;
+}
+
+.items {
+  display: grid;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  [data-layout='grid'] & {
+    @container (min-width: 560px) {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    @container (min-width: 860px) {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+}
+
+.item {
+  display: flex;
+  gap: 0.9rem;
+  padding: 1.1rem;
+  border: 1px solid color-mix(in srgb, var(--bk-text) 20%, var(--bk-bg));
+  border-radius: var(--bk-radius);
+
+  [data-layout='grid'] & {
+    flex-direction: column;
+  }
+}
+
+.icon {
+  font-size: 1.75rem;
+  line-height: 1;
+}
+
+.itemBody {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.itemName {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.itemDesc {
+  margin: 0;
+}
+
+.price {
+  margin: 0;
+  font-weight: 700;
+}
+
+.itemLink {
+  margin-top: auto;
+  padding-top: 0.4rem;
+  font-weight: 600;
+}
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0 0 1rem;
+  font-weight: 700;
+
+  .dot {
+    width: 0.65rem;
+    height: 0.65rem;
+    border-radius: 50%;
+    background: currentColor;
+    opacity: 0.45;
+  }
+
+  &[data-open='true'] .dot {
+    background: var(--bk-primary);
+    opacity: 1;
+  }
+}
+
+.tz {
+  font-weight: 400;
+}
+
+.hours {
+  border-collapse: collapse;
+  min-width: min(100%, 320px);
+
+  th,
+  td {
+    padding: 0.35rem 1.5rem 0.35rem 0;
+    text-align: left;
+    font-weight: 400;
+  }
+
+  tr[aria-current='date'] {
+    font-weight: 700;
+
+    th {
+      font-weight: 700;
+    }
+  }
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  margin: 1.25rem 0 0;
+  padding: 0;
+  list-style: none;
+  font-weight: 600;
+}
+
+.footer {
+  margin-top: 3rem;
+  padding: 1.5rem 0 5.5rem;
+  border-top: 1px solid color-mix(in srgb, var(--bk-text) 20%, var(--bk-bg));
+  font-size: 0.9rem;
+
+  p {
+    margin: 0;
+  }
+}
+
+.sticky {
+  position: sticky;
+  bottom: 0;
+  display: flex;
+  justify-content: center;
+  padding: 0.75rem 1rem 1rem;
+  pointer-events: none;
+}
+
+.site .stickyButton {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 1.4rem;
+  border-radius: 999px;
+  background: var(--bk-primary);
+  color: var(--bk-on-primary);
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 6px 20px rgb(0 0 0 / 25%);
+}
+
+.site .stickyButton:focus-visible {
+  outline-color: var(--bk-text);
+}

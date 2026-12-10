@@ -1,0 +1,117 @@
+.actions {
+  display: flex;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.button,
+.buttonGhost {
+  min-height: 44px;
+  padding: 0 1.1rem;
+  border-radius: var(--radius);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.button {
+  border: 0;
+  background: var(--accent);
+  color: var(--accent-contrast);
+}
+
+.buttonGhost {
+  border: 2px solid var(--accent);
+  background: var(--surface);
+  color: var(--accent);
+}
+
+.poster {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 296px;
+  aspect-ratio: 148 / 210;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: #ffffff;
+  color: #1a1f2b;
+  text-align: center;
+}
+
+.head {
+  width: 100%;
+  padding: 1.1rem 0.75rem 0.9rem;
+  background: var(--poster-primary);
+  color: var(--poster-on);
+}
+
+.name {
+  margin: 0;
+  font-size: 1.35rem;
+  font-weight: 800;
+}
+
+.tagline {
+  margin: 0.3rem 0 0;
+  font-size: 0.75rem;
+}
+
+.qr {
+  width: 62%;
+  height: auto;
+  margin: 1rem 0 0.6rem;
+}
+
+.cta {
+  margin: 0;
+  font-weight: 800;
+}
+
+.sub {
+  margin: 0.15rem 0 0;
+  font-size: 0.8rem;
+}
+
+.url {
+  margin: auto 0 0.8rem;
+  color: #4f5a6b;
+  font-family: ui-monospace, monospace;
+  font-size: 0.65rem;
+}
+
+@media print {
+  .poster {
+    position: fixed;
+    inset: 0;
+    width: 148mm;
+    height: 210mm;
+    border: 0;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  .head {
+    padding: 14mm 8mm 10mm;
+  }
+
+  .name {
+    font-size: 30pt;
+  }
+
+  .tagline {
+    font-size: 13pt;
+  }
+
+  .cta {
+    font-size: 20pt;
+  }
+
+  .sub {
+    font-size: 13pt;
+  }
+
+  .url {
+    font-size: 10pt;
+  }
+}

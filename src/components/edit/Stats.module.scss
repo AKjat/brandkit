@@ -1,0 +1,52 @@
+.totals {
+  display: flex;
+  gap: 1.5rem;
+  margin: 0 0 1rem;
+
+  strong {
+    color: var(--accent);
+    font-size: 1.6rem;
+  }
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+
+  th,
+  td {
+    padding: 0.4rem 0.5rem 0.4rem 0;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+  }
+
+  thead th {
+    color: var(--text-muted);
+    font-size: 0.85rem;
+  }
+
+  tbody th {
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  td:nth-child(2) {
+    width: 55%;
+  }
+}
+
+.bar {
+  display: inline-block;
+  max-width: calc(100% - 3rem);
+  height: 0.6rem;
+  margin-right: 0.5rem;
+  border-radius: 3px;
+  background: var(--accent);
+  vertical-align: middle;
+}
+
+.note {
+  margin: 0.75rem 0 0;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
