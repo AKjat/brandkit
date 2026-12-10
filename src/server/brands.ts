@@ -50,13 +50,29 @@ async function loadBrand(slug: string): Promise<(SiteBrand & { id: number }) | n
   };
 }
 
-/** Cached per slug; saving a brand calls revalidateTag(brandTag(slug)). */
-export function getBrand(slug: string) {
-  return unstable_cache(() => loadBrand(slug), ['brand', slug], {
-    tags: [brandTag(slug)],
-    revalidate: 3600,
-  })();
+/**
+ * Cached per slug; saving a brand calls revalidateTag(brandTag(slug)).
+ * A miss is never served from the cache: the cached loader throws instead of caching null,
+ * so a page visited before its brand exists does not stay a 404 once the brand is created.
+ */
+export async function getBrand(slug: string) {
+  try {
+    return await unstable_cache(
+      async () => {
+        const brand = await loadBrand(slug);
+        if (!brand) throw new BrandMissing();
+        return brand;
+      },
+      ['brand', slug],
+      { tags: [brandTag(slug)], revalidate: 3600 },
+    )();
+  } catch (err) {
+    if (err instanceof BrandMissing) return null;
+    throw err;
+  }
 }
+
+class BrandMissing extends Error {}
 
 export function isExpired(b: { expiresAt: string | null }, now = new Date()): boolean {
   return b.expiresAt !== null && new Date(b.expiresAt).getTime() <= now.getTime();

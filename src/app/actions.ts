@@ -58,6 +58,7 @@ export async function createBrandAction(input: BrandInput): Promise<ActionResult
     }
     throw err;
   }
+  revalidateTag(brandTag(brand.slug));
   return { ok: true, slug: brand.slug, editToken: token };
 }
 
